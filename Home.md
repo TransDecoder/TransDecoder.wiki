@@ -175,6 +175,6 @@ The original cufflinks-based transcript structures are shown in black, and the p
 
 ## Technical Support and Project Announcements
 
-Join our TransDecoder google group at <https://groups.google.com/forum/\#!forum/transdecoder-users>
+Join our TransDecoder google group at <https://groups.google.com/forum/#!forum/transdecoder-users>
 
 
