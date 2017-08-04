@@ -17,7 +17,7 @@ TransDecoder identifies likely coding sequences based on the following criteria:
 
 ## Obtaining TransDecoder 
 
-The latest release of TransDecoder can be found https://github.com/TransDecoder/TransDecoder/releases[here].
+The latest release of TransDecoder can be found [here](https://github.com/TransDecoder/TransDecoder/releases).
 
 
 ## Running TransDecoder 
@@ -37,7 +37,7 @@ The 'TransDecoder' utility is run on a fasta file containing the target transcri
     
 Optionally, identify ORFs with homology to known proteins via blast or pfam searches.
 
-See [incl_homology](Including homology searches as ORF retention criteria) section below.
+See [Including homology searches as ORF retention criteria](incl_homology) section below.
 
 
 #### Step 3: predict the likely coding regions
@@ -133,11 +133,11 @@ If you have access to a computing grid, consider using https://github.com/HpcGri
 
 ### Pfam Search 
 
-Search the peptides for protein domains using Pfam. This requires http://hmmer.janelia.org/[hmmer3] and ftp://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz[Pfam] databases to be installed.
+Search the peptides for protein domains using Pfam. This requires http://hmmer.janelia.org/[hmmer3] and [Pfam](ftp://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz) databases to be installed.
 
     hmmscan --cpu 8 --domtblout pfam.domtblout /path/to/Pfam-A.hmm transdecoder_dir/longest_orfs.pep
 
-Just as with the blast search, if you have access to a computing grid, consider using https://github.com/HpcGridRunner/HpcGridRunner.github.io/releases[HPC GridRunner].
+Just as with the blast search, if you have access to a computing grid, consider using [HPC GridRunner](https://github.com/HpcGridRunner/HpcGridRunner.github.io/releases).
 
 ### Integrating the Blast and Pfam search results into coding region selection 
 
@@ -151,7 +151,7 @@ The final coding region predictions will now include both those regions that hav
 
 ## Viewing the ORF predictions in a genome browser 
 
-http://genomeview.org[GenomeView] or http://www.broadinstitute.org/igv/[IGV] are  recommended for viewing the candidate ORFs in the context of the genome or the transcriptome.  Examples below show GenomeView in this context.
+[GenomeView](http://genomeview.org) or [IGV](http://www.broadinstitute.org/igv/) are  recommended for viewing the candidate ORFs in the context of the genome or the transcriptome.  Examples below show GenomeView in this context.
 
 ### Viewing ORFs on target transcripts ###
 
@@ -160,7 +160,7 @@ http://genomeview.org[GenomeView] or http://www.broadinstitute.org/igv/[IGV] are
 
 If you lack a genome sequence and are working exclusively with the target transcripts, you can load the transcript fasta file and the ORF predictions (bed file) into GenomeView (see below).
 
-image:images/genomeview_trans.png["Transcript shown with predicted ORF", float="left"]
+<img src="images/genomeview_trans.png" alt="Transcript shown with predicted ORF" />
 
 
 ### Viewing ORFs in the context of the transcript structures on the genome ###
@@ -170,11 +170,11 @@ image:images/genomeview_trans.png["Transcript shown with predicted ORF", float="
 The original cufflinks-based transcript structures are shown in black, and the predicted coding regions are shown in cyan.
 
 
-image:images/genomeview_cufflinks.png["Cufflinks trans in GenomeView with predicted ORFs", float="left"]
+<img src="images/genomeview_cufflinks.png" alt="Cufflinks trans in GenomeView with predicted ORFs" />
 
 
 ## Technical Support and Project Announcements
 
-Join our TransDecoder google group at https://groups.google.com/forum/\#!forum/transdecoder-users[https://groups.google.com/forum/#!forum/transdecoder-users]
+Join our TransDecoder google group at <https://groups.google.com/forum/\#!forum/transdecoder-users>
 
 
