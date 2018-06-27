@@ -6,7 +6,7 @@ TransDecoder identifies likely coding sequences based on the following criteria:
 
 *  a minimum length open reading frame (ORF) is found in a transcript sequence
 
-* a log-likelihood score similar to what is computed by the GeneID software is > 0.
+* a log-likelihood score similar to what is computed by the [GeneID](https://genome.cshlp.org/content/10/4/511.long) software is > 0.
 
 * the above coding score is greatest when the ORF is scored in the 1st reading frame as compared to scores in the other 2 forward reading frames.
 
