@@ -58,13 +58,13 @@ The process here is identical to the above with the exception that we must first
 
 Construct the transcript fasta file using the genome and the transcripts.gtf file like so:
 
-    util/cufflinks_gtf_genome_to_cdna_fasta.pl transcripts.gtf test.genome.fasta > transcripts.fasta 
+    util/gtf_genome_to_cdna_fasta.pl transcripts.gtf test.genome.fasta > transcripts.fasta 
 
 
 Next, convert the transcript structure GTF file to an alignment-GFF3 formatted file (this is done only because our processes operate on gff3 rather than the starting gtf file - nothing of great consequence).  Convert gtf to alignment-gff3 like so, using cufflinks GTF output as an example:
 
 
-    util/cufflinks_gtf_to_alignment_gff3.pl transcripts.gtf > transcripts.gff3
+    util/gtf_to_alignment_gff3.pl transcripts.gtf > transcripts.gff3
 
 
 Now, run the process described above to generate your best candidate ORF predictions:
