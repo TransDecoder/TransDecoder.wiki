@@ -39,7 +39,8 @@ The 'TransDecoder' utility is run on a fasta file containing the target transcri
     
 Optionally, identify ORFs with homology to known proteins via blast or pfam searches.
 
-See [Including homology searches as ORF retention criteria](incl_homology) section below.
+
+[See **Including homology searches as ORF retention criteria](incl_homology)** section below.
 
 
 #### Step 3: predict the likely coding regions
