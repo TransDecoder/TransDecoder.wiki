@@ -24,6 +24,9 @@ The latest release of TransDecoder can be found [here](https://github.com/TransD
 
 ## Running TransDecoder 
 
+>Note, TransDecoder is now available on [Galaxy](https://usegalaxy.eu/root?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/transdecoder/transdecoder/5.5.0+galaxy0) [![Galaxy tool](https://img.shields.io/static/v1?label=usegalaxy&message=eu&color=blue)](https://usegalaxy.eu/root?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/transdecoder/transdecoder/)
+
+
 ### Predicting coding regions from a transcript fasta file 
 
 The 'TransDecoder' utility is run on a fasta file containing the target transcript sequences.  The simplest usage is as follows:
