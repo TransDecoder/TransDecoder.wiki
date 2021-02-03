@@ -99,13 +99,13 @@ A working directory (ex. transcripts.transdecoder_dir/) is created to run and st
     longest_orfs.gff3  : positions of all ORFs as found in the target transcripts
     longest_orfs.cds   : the nucleotide coding sequence for all detected ORFs
    
-    longest_orfs.cds.top_500_longest   : the top 500 longest ORFs, used for training a Markov model for coding sequences.
+    longest_orfs.cds.top_500_longest : the top 500 longest ORFs, used for training a Markov model for coding sequences.
     
-    hexamer.scores                     : log likelihood score for each k-mer  (coding/random)
+    hexamer.scores                   : log likelihood score for each k-mer  (coding/random)
     
-    longest_orfs.cds.scores            : the log likelihood sum scores for each ORF across each of the 6 reading frames
-    longest_orfs.cds.scores.selected   : the accessions of the ORFs that were selected based on the scoring criteria (described at top)
- longest_orfs.cds.best_candidates.gff3               : the positions of the selected ORFs in transcripts
+    longest_orfs.cds.scores               : the log likelihood sum scores for each ORF across each of the 6 reading frames
+    longest_orfs.cds.scores.selected      : the accessions of the ORFs that were selected based on the scoring criteria (described at top)
+    longest_orfs.cds.best_candidates.gff3 : the positions of the selected ORFs in transcripts
 
 
 Then, the final outputs are reported in your current working directory:
@@ -125,7 +125,8 @@ After running TransDecoder.LongOrfs, you'll find a multi-fasta protein file call
 
 ### BlastP Search 
 
-Search a protein database such as http://www.uniprot.org/[Swissprot (fast) or Uniref90 (slow but more comprehensive)] using http://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastDocs&DOC_TYPE=Download[BLAST+].
+
+Search a protein database such as [Swissprot (fast) or Uniref90 (slow but more comprehensive)](http://www.uniprot.org/) using [BLAST+](.http://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastDocs&DOC_TYPE=Download)
 
 An example command would be like so:
 
@@ -134,12 +135,12 @@ An example command would be like so:
         -db uniprot_sprot.fasta  -max_target_seqs 1 \
         -outfmt 6 -evalue 1e-5 -num_threads 10 > blastp.outfmt6
 
-If you have access to a computing grid, consider using https://github.com/HpcGridRunner/HpcGridRunner.github.io/releases[HPC GridRunner] for more efficient parallel computing.
+If you have access to a computing grid, consider using [HPC GridRunner](https://github.com/HpcGridRunner/HpcGridRunner.github.io/releases) for more efficient parallel computing.
 
 
 ### Pfam Search 
 
-Search the peptides for protein domains using Pfam. This requires http://hmmer.janelia.org/[hmmer3] and [Pfam](ftp://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz) databases to be installed.
+Search the peptides for protein domains using Pfam. This requires [hmmer3](http://hmmer.janelia.org/) and [Pfam](ftp://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz) databases to be installed.
 
     hmmscan --cpu 8 --domtblout pfam.domtblout /path/to/Pfam-A.hmm transdecoder_dir/longest_orfs.pep
 
