@@ -144,6 +144,8 @@ Search the peptides for protein domains using Pfam. This requires [hmmer3](http:
 
     hmmscan --cpu 8 --domtblout pfam.domtblout /path/to/Pfam-A.hmm transdecoder_dir/longest_orfs.pep
 
+>Note, several have recommended using hmmsearch in place of hmmscan for greatly increased speed.
+
 Just as with the blast search, if you have access to a computing grid, consider using [HPC GridRunner](https://github.com/HpcGridRunner/HpcGridRunner.github.io/releases).
 
 ### Integrating the Blast and Pfam search results into coding region selection 
