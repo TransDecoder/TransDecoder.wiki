@@ -137,6 +137,8 @@ An example command would be like so:
 
 If you have access to a computing grid, consider using [HPC GridRunner](https://github.com/HpcGridRunner/HpcGridRunner.github.io/releases) for more efficient parallel computing.
 
+>Some prefer to use diamondblast instead of NCBI blast for greatly increased speed - but beware of potential differences in sensitivity.
+
 
 ### Pfam Search 
 
