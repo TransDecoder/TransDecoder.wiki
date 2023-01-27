@@ -188,4 +188,6 @@ The original cufflinks-based transcript structures are shown in black, and the p
 
 Join our TransDecoder google group at <https://groups.google.com/forum/#!forum/transdecoder-users>
 
+## Referencing TransDecoder
 
+There's no manuscript to cite for TransDecoder. Instead, simply cite the website as:  'Haas, BJ. https://github.com/TransDecoder/TransDecoder' and whichever software version you use.
