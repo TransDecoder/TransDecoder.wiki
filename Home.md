@@ -38,6 +38,10 @@ The 'TransDecoder' utility is run on a fasta file containing the target transcri
 >By default, TransDecoder.LongOrfs will identify ORFs that are at least 100 amino acids long. You can lower this via the '-m' parameter, but know that the rate of false positive ORF predictions increases drastically with shorter minimum length criteria.
 
 
+> If the transcripts are oriented according to the sense strand, then include the -S flag to examine only the top strand.  Full usage info is below.
+
+> Include --complete_orfs_only if you want to exclude partials, but note that the chosen start codon may not be correct given that in the case of a 5' partial, the ORF extends further upstream.  Also, 3' partials and full read-thru (no start and no stop) transcript sequences will be excluded.
+
 #### Step 2: (optional)
     
 Optionally, identify ORFs with homology to known proteins via blast or pfam searches.
@@ -50,7 +54,6 @@ See **Including homology searches as ORF retention criteria** section below.
 
     TransDecoder.Predict -t target_transcripts.fasta [ homology options ]
 
-If the transcripts are oriented according to the sense strand, then include the -S flag to examine only the top strand.  Full usage info is below.
 
 The final set of candidate coding regions can be found as files '*.transdecoder.*' where extensions include .pep, .cds, .gff3, and .bed
 
@@ -144,9 +147,9 @@ If you have access to a computing grid, consider using [HPC GridRunner](https://
 
 Search the peptides for protein domains using Pfam. This requires [hmmer3](http://hmmer.janelia.org/) and [Pfam](ftp://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz) databases to be installed.
 
-    hmmscan --cpu 8 --domtblout pfam.domtblout /path/to/Pfam-A.hmm transdecoder_dir/longest_orfs.pep
+    hmmsearch --cpu 8 --domtblout pfam.domtblout /path/to/Pfam-A.hmm transdecoder_dir/longest_orfs.pep
 
->Note, several have recommended using hmmsearch in place of hmmscan for greatly increased speed.
+>Both hmmscan and hmmsearch should work here, but hmmsearch is recommended due to much faster execution.
 
 Just as with the blast search, if you have access to a computing grid, consider using [HPC GridRunner](https://github.com/HpcGridRunner/HpcGridRunner.github.io/releases).
 
