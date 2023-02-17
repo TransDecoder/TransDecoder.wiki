@@ -147,7 +147,7 @@ If you have access to a computing grid, consider using [HPC GridRunner](https://
 
 Search the peptides for protein domains using Pfam. This requires [hmmer3](http://hmmer.janelia.org/) and [Pfam](ftp://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz) databases to be installed.
 
-    hmmsearch --cpu 8 --domtblout pfam.domtblout /path/to/Pfam-A.hmm transdecoder_dir/longest_orfs.pep
+    hmmsearch --cpu 8 -E 1e-10 --domtblout pfam.domtblout /path/to/Pfam-A.hmm transdecoder_dir/longest_orfs.pep
 
 >Both hmmscan and hmmsearch should work here, but hmmsearch is recommended due to much faster execution.
 
