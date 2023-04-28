@@ -21,8 +21,7 @@ TransDecoder identifies likely coding sequences based on the following criteria:
 
 The latest release of TransDecoder can be found [here](https://github.com/TransDecoder/TransDecoder/releases).
 
-Run 'make' in the base installation directory.
-
+No compilation required - written in Perl, the favored scripting language of bioinformaticians back in the day.
 
 ## Running TransDecoder 
 
