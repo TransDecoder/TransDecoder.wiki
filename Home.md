@@ -23,6 +23,8 @@ The latest release of TransDecoder can be found [here](https://github.com/TransD
 
 >No compilation required - written in Perl, the favored scripting language of bioinformaticians back in the day.
 
+TransDecoder is also available for running via [Docker or Singularity](TransDecoder_Docker_or_Singularity) and includes BLAST+ and HMMER executables.
+
 ## Running TransDecoder 
 
 >Note, TransDecoder is now available on [Galaxy](https://usegalaxy.eu/root?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/transdecoder/transdecoder/5.5.0+galaxy0) [![Galaxy tool](https://img.shields.io/static/v1?label=usegalaxy&message=eu&color=blue)](https://usegalaxy.eu/root?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/transdecoder/transdecoder/)
