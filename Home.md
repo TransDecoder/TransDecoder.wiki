@@ -23,6 +23,13 @@ The latest release of TransDecoder can be found [here](https://github.com/TransD
 
 >No compilation required - written in Perl, the favored scripting language of bioinformaticians back in the day.
 
+The following Perl modules are needed and can be installed using cpanm like so:
+```
+curl -L https://cpanmin.us | perl - App::cpanminus
+cpanm install DB_File
+cpanm install URI::Escape
+```
+
 TransDecoder is also available for running via [Docker or Singularity](TransDecoder_Docker_or_Singularity) and includes BLAST+ and HMMER executables.
 
 ## Running TransDecoder 
