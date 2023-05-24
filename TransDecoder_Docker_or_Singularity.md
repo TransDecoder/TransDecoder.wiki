@@ -17,7 +17,7 @@ and
 
    % docker run --rm -v`pwd`:`pwd` trinityrnaseq/transdecoder TransDecoder.Predict ...parameters...
 
->see main documentation for TransDecoder usage         
+>see [main documentation](https://github.com/TransDecoder/TransDecoder/wiki#running-transdecoder) for TransDecoder usage         
 
 
 ## Optional analyses available via Dockerized TransDecoder:
@@ -42,5 +42,7 @@ Singularity is easier and safer to use than Docker, and is our preferred method.
 
 
 ```
+
+>see [main documentation](https://github.com/TransDecoder/TransDecoder/wiki#running-transdecoder) for TransDecoder usage         
 
 >accessing other tools used by TransDecoder is simply like above using that program name
