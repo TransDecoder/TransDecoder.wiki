@@ -43,3 +43,4 @@ Singularity is easier and safer to use than Docker, and is our preferred method.
 
 ```
 
+>accessing other tools used by TransDecoder is simply like above using that program name
