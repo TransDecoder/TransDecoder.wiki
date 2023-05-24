@@ -4,7 +4,7 @@
 
 If you have [Docker](https://www.docker.com/) installed, you can pull [our image from DockerHub](https://hub.docker.com/r/trinityrnaseq/transdecoder/), which contains TransDecoder and all software used for execution.
 
-Pull the latest Docker image for Trinity like so:
+Pull the latest Docker image for TransDecoder like so:
 
     % docker pull trinityrnaseq/transdecoder
 
@@ -35,7 +35,7 @@ example execution:
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/singularity_logo.png" width=200 >
 
-Singularity is easier and safer to use than Docker, and is our preferred method. All modern releases of TransDecoder have a Singularity image (.simg) offered for download from our [TransDecoder Singularity Image Archive](https://data.broadinstitute.org/Trinity/CTAT_SINGULARITY/MISC/TransDecoder/).  If you have [Singularity](https://sylabs.io/docs/) installed and the .simg file downloaded, you can run Trinity like so:
+Singularity is easier and safer to use than Docker, and is our preferred method. All modern releases of TransDecoder have a Singularity image (.simg) offered for download from our [TransDecoder Singularity Image Archive](https://data.broadinstitute.org/Trinity/CTAT_SINGULARITY/MISC/TransDecoder/).  If you have [Singularity](https://sylabs.io/docs/) installed and the .simg file downloaded, you can run TransDecoder like so:
 
 ```
     %  singularity exec -e TransDecoder.simg  TransDecoder.LongOrfs ...parameters... 
