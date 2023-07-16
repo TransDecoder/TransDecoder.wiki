@@ -17,6 +17,8 @@ and
 
    % docker run --rm -v`pwd`:`pwd` trinityrnaseq/transdecoder TransDecoder.Predict ...parameters...
 
+>Important: specify the complete path to the output directory when using Docker (--output_dir | -O )
+
 >see [main documentation](https://github.com/TransDecoder/TransDecoder/wiki#running-transdecoder) for TransDecoder usage         
 
 
