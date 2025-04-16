@@ -1,4 +1,6 @@
->Note, as of March 2024, TransDecoder is not being actively supported by its developer. Please continue to use as it fits your needs.
+>Announcement: [TD2](https://www.biorxiv.org/content/10.1101/2025.04.13.648579v1) aka TransDecoder2 is newly available. Please give it a try - access it [here](https://github.com/Markusjsommer/TD2/wiki).
+
+>Note, as of March 2024, TransDecoder(1) is not being actively supported by its developer. Please continue to use as it fits your needs. See [TD2]() as a new alternative.
 
 # TransDecoder (Find Coding Regions Within Transcripts) 
 
