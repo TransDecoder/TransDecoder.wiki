@@ -41,32 +41,25 @@ TransDecoder is also available for running via [Docker or Singularity](TransDeco
 
 The primary entrypoint is:
 
-    ./TransDecoder
-
-Phase-specific utilities are also available for advanced or incremental workflows:
-
-    ./util/TransDecoder.LongOrfs
-    ./util/TransDecoder.Predict
-
+    TransDecoder
 
 ### Predicting coding regions from a transcript FASTA file
 
 For most transcriptome use cases, run the full wrapper on the transcript FASTA:
 
-    ./TransDecoder --transcripts target_transcripts.fasta
+    TransDecoder --transcripts target_transcripts.fasta
 
 The equivalent short form is:
 
-    ./TransDecoder -t target_transcripts.fasta
+    TransDecoder -t target_transcripts.fasta
 
 >By default, TransDecoder extracts ORFs that are at least 100 amino acids long. You can lower this via `-m`, but the false positive rate increases substantially as the minimum length drops.
 
 Common options:
 
-    ./TransDecoder -t target_transcripts.fasta \
+     TransDecoder -t target_transcripts.fasta \
         -m 100 \
         --single_best_only \
-        --complete_orfs_only \
         -O transdecoder_outdir
 
 If the transcripts are oriented according to the sense strand, include `-S` to search only the top strand.
@@ -82,18 +75,16 @@ The wrapper can now perform the cDNA extraction and genome-coordinate propagatio
 
 Provide both the genome FASTA and transcript GTF:
 
-    ./TransDecoder \
+     TransDecoder \
         --genome test.genome.fasta \
-        --gtf transcripts.gtf \
-        -t transcripts.fasta
+        --gtf transcripts.gtf
 
 If `-t/--transcripts` is omitted in genome mode, a cDNA FASTA is created automatically in the output directory using the GTF basename.
 
 This workflow performs the following steps internally:
 
-* converts the GTF to alignment GFF3
 * extracts transcript cDNA sequences from the genome
-* runs LongOrfs and Predict
+* predicts ORFs on transcripts
 * propagates final ORF coordinates back to genome coordinates
 
 The genome-based coding annotation is written as:
@@ -101,42 +92,21 @@ The genome-based coding annotation is written as:
     transcripts.fasta.transdecoder.genome.gff3
 
 
-### Running the phase-specific utilities directly
-
-If you want to run the stages manually, use the utilities under `./util/`.
-
-Step 1: extract long ORFs
-
-    ./util/TransDecoder.LongOrfs -t target_transcripts.fasta
-
-Step 2: optionally collect homology evidence
-
-Step 3: predict the likely coding regions
-
-    ./util/TransDecoder.Predict -t target_transcripts.fasta
-
-When using a custom output directory, pass the same `-O/--output_dir` value to both commands:
-
-    ./util/TransDecoder.LongOrfs -t target_transcripts.fasta -O transdecoder_outdir
-    ./util/TransDecoder.Predict  -t target_transcripts.fasta -O transdecoder_outdir
-
 
 ## Sample data and execution
 
 The `sample_data/` directory includes runnable examples covering transcript-only, genome+GTF, PASA, StringTie, and supertranscript workflows.
 
-Examples:
-
-    cd sample_data/simple_transcriptome_target
-    ./runMe.sh
-
-    cd sample_data/cufflinks_example
-    ./runMe.sh
-
-These scripts use the current `../../TransDecoder` wrapper and demonstrate the recommended command structure.
-
 
 ## Output files explained
+
+Final outputs are written to the chosen output directory:
+
+    transcripts.fasta.transdecoder.pep         : peptide sequences for final candidate ORFs
+    transcripts.fasta.transdecoder.cds         : nucleotide coding sequences for final candidate ORFs
+    transcripts.fasta.transdecoder.gff3        : ORF coordinates on the target transcripts
+    transcripts.fasta.transdecoder.bed         : BED file describing ORF positions on the transcripts
+    transcripts.fasta.transdecoder.genome.gff3 : genome-coordinate ORF annotations when genome/GTF mode is used
 
 A working directory named `<basename(transcripts)>.transdecoder_dir/` is created under the selected output directory and contains intermediate files such as:
 
@@ -147,109 +117,3 @@ A working directory named `<basename(transcripts)>.transdecoder_dir/` is created
     hexamer.scores                   : log-likelihood score for each k-mer (coding/random)
     longest_orfs.cds.scores          : log-likelihood scores for candidate ORFs
     longest_orfs.cds.scores.selected : ORFs selected based on the coding criteria
-
-Final outputs are written to the chosen output directory:
-
-    transcripts.fasta.transdecoder.pep         : peptide sequences for final candidate ORFs
-    transcripts.fasta.transdecoder.cds         : nucleotide coding sequences for final candidate ORFs
-    transcripts.fasta.transdecoder.gff3        : ORF coordinates on the target transcripts
-    transcripts.fasta.transdecoder.bed         : BED file describing ORF positions on the transcripts
-    transcripts.fasta.transdecoder.genome.gff3 : genome-coordinate ORF annotations when genome/GTF mode is used
-
-
-<a name='incl_homology'></a>
-## Including homology searches as ORF retention criteria
-
-To increase sensitivity for capturing biologically meaningful ORFs, TransDecoder can retain ORFs supported by protein homology or Pfam domain evidence.
-
-### Recommended wrapper-based homology workflow
-
-The wrapper can run the homology searches for you.
-
-Protein homology search against a FASTA database:
-
-    ./TransDecoder \
-        -t target_transcripts.fasta \
-        --blast_search_pep uniprot_sprot.fasta
-
-By default, the wrapper uses `diamond`. To force `blastp` instead:
-
-    ./TransDecoder \
-        -t target_transcripts.fasta \
-        --blast_search_pep uniprot_sprot.fasta \
-        --blast_tool blastp \
-        --blast_threads 10 \
-        --blast_evalue 1e-5
-
-Pfam search with automatic `hmmpress` handling when needed:
-
-    ./TransDecoder \
-        -t target_transcripts.fasta \
-        --pfam-search-db /path/to/Pfam-A.hmm
-
-You can combine both:
-
-    ./TransDecoder \
-        -t target_transcripts.fasta \
-        --blast_search_pep uniprot_sprot.fasta \
-        --pfam-search-db /path/to/Pfam-A.hmm
-
-
-### Manual homology workflow with the phase-specific utilities
-
-After running `./util/TransDecoder.LongOrfs`, search the candidate peptides in:
-
-    <output_dir>/target_transcripts.fasta.transdecoder_dir/longest_orfs.pep
-
-Example `blastp` command:
-
-    blastp -query target_transcripts.fasta.transdecoder_dir/longest_orfs.pep \
-        -db uniprot_sprot.fasta \
-        -max_target_seqs 1 \
-        -outfmt 6 \
-        -evalue 1e-5 \
-        -num_threads 10 > blastp.outfmt6
-
-Example Pfam command:
-
-    hmmscan --cpu 8 \
-        --domtblout pfam.domtblout \
-        /path/to/Pfam-A.hmm \
-        target_transcripts.fasta.transdecoder_dir/longest_orfs.pep
-
-Feed those results into `Predict`:
-
-    ./util/TransDecoder.Predict -t target_transcripts.fasta \
-        --retain_pfam_hits pfam.domtblout \
-        --retain_blastp_hits blastp.outfmt6
-
-The final coding-region predictions will include both ORFs with strong coding statistics and ORFs retained due to blast or Pfam support.
-
-If you have access to a computing grid, consider using [HPC GridRunner](https://github.com/HpcGridRunner/HpcGridRunner.github.io/releases) for more efficient parallel computing.
-
-
-## Viewing the ORF predictions in a genome browser
-
-[GenomeView](http://genomeview.org) or [IGV](http://www.broadinstitute.org/igv/) are recommended for viewing candidate ORFs in the context of the genome or transcriptome.
-
-### Viewing ORFs on target transcripts
-
-    java -jar $GENOMEVIEW/genomeview.jar transcripts.fasta transcripts.fasta.transdecoder.bed
-
-If you are working only with target transcripts, load the transcript FASTA and ORF BED file directly.
-
-<img src="images/genomeview_trans.png" alt="Transcript shown with predicted ORF" />
-
-
-### Viewing ORFs in the context of transcript structures on the genome
-
-    java -jar $GENOMEVIEW/genomeview.jar test.genome.fasta transcripts.bed transcripts.fasta.transdecoder.genome.bed
-
-The original transcript structures are shown in black, and the predicted coding regions are shown in cyan.
-
-<img src="images/genomeview_cufflinks.png" alt="Transcript structures in GenomeView with predicted ORFs" />
-
-
-## Technical Support and Project Announcements
-
-Join our TransDecoder google group at <https://groups.google.com/forum/\#!forum/transdecoder-users>
