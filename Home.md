@@ -28,7 +28,6 @@ The following Perl modules are needed and can be installed using cpanm like so:
 
 ```bash
 curl -L https://cpanmin.us | perl - App::cpanminus
-cpanm install DB_File
 cpanm install URI::Escape
 ```
 
