@@ -2,49 +2,55 @@
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/docker_logo.svg" width=500 />
 
-If you have [Docker](https://www.docker.com/) installed, you can pull [our image from DockerHub](https://hub.docker.com/r/trinityrnaseq/transdecoder/), which contains TransDecoder and all software used for execution.
+If you have [Docker](https://www.docker.com/) installed, you can pull [our image from DockerHub](https://hub.docker.com/r/trinityrnaseq/transdecoder/), which contains TransDecoder and the software it uses: DIAMOND, BLAST+ and HMMER.
 
-Pull the latest Docker image for TransDecoder like so:
+Pull the image for a specific release (recommended, so that results can be reproduced):
 
-    % docker pull trinityrnaseq/transdecoder
+    % docker pull trinityrnaseq/transdecoder:7.0.0
 
+or the latest release:
 
-Run TransDecoder like so (eg. as shown where with a very small test data set):
+    % docker pull trinityrnaseq/transdecoder:latest
 
-    % docker run --rm -v`pwd`:`pwd` trinityrnaseq/transdecoder TransDecoder.LongOrfs ...parameters...
+Run the TransDecoder wrapper, mounting your working directory into the container:
 
-and
+    % docker run --rm -v `pwd`:/data trinityrnaseq/transdecoder:7.0.0 \
+          TransDecoder -t /data/target_transcripts.fasta -O /data/transdecoder_outdir
 
-   % docker run --rm -v`pwd`:`pwd` trinityrnaseq/transdecoder TransDecoder.Predict ...parameters...
+>Important: give input and output paths as seen inside the container (here under `/data`), and specify the output directory with `-O`.
 
->Important: specify the complete path to the output directory when using Docker (--output_dir | -O )
+>see [main documentation](https://github.com/TransDecoder/TransDecoder/wiki#running-transdecoder) for TransDecoder usage and options
 
->see [main documentation](https://github.com/TransDecoder/TransDecoder/wiki#running-transdecoder) for TransDecoder usage         
+The two phases and the other utilities are under `/usr/local/bin/util/` in the image, for example:
 
-
-## Optional analyses available via Dockerized TransDecoder:
-
-Both BLAST+ and HMMER are installed in the Docker container at '/usr/local/bin', which is included in the PATH setting.
-
-example execution:
-
-     %  docker run -v`pwd`:`pwd` trinityrnaseq/transdecoder blastp ...parameters...
-
->see main documentation for TransDecoder usage  
+    % docker run --rm -v `pwd`:/data trinityrnaseq/transdecoder:7.0.0 \
+          /usr/local/bin/util/TransDecoder.LongOrfs -t /data/target_transcripts.fasta -O /data/transdecoder_outdir
 
 
-# Running TransDecoder Using Singularity
+## Homology searches in the container
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/trinityrnaseq/images/singularity_logo.png" width=200 >
+DIAMOND, BLAST+ and HMMER are installed in the container and are on the PATH, so the wrapper's homology options work directly:
 
-Singularity is easier and safer to use than Docker, and is our preferred method. All modern releases of TransDecoder have a Singularity image (.simg) offered for download from our [TransDecoder Singularity Image Archive](https://data.broadinstitute.org/Trinity/CTAT_SINGULARITY/MISC/TransDecoder/).  If you have [Singularity](https://sylabs.io/docs/) installed and the .simg file downloaded, you can run TransDecoder like so:
+    % docker run --rm -v `pwd`:/data trinityrnaseq/transdecoder:7.0.0 \
+          TransDecoder -t /data/target_transcripts.fasta -O /data/transdecoder_outdir \
+             --blast_search_pep /data/uniprot_sprot.fasta --pfam-search-db /data/Pfam-A.hmm
 
-```
-    %  singularity exec -e TransDecoder.simg  TransDecoder.LongOrfs ...parameters... 
+The tools can also be run on their own, for example:
+
+    % docker run --rm -v `pwd`:/data trinityrnaseq/transdecoder:7.0.0 diamond ...parameters...
 
 
-```
+# Running TransDecoder Using Apptainer (Singularity)
 
->see [main documentation](https://github.com/TransDecoder/TransDecoder/wiki#running-transdecoder) for TransDecoder usage         
+If you prefer [Apptainer](https://apptainer.org/) (formerly Singularity), for example on a shared cluster without Docker, build an image from the Docker image:
 
->accessing other tools used by TransDecoder is simply like above using that program name
+    % apptainer build transdecoder.v7.0.0.sif docker://trinityrnaseq/transdecoder:7.0.0
+
+and run it like so:
+
+    % apptainer exec -e transdecoder.v7.0.0.sif \
+          TransDecoder -t target_transcripts.fasta -O transdecoder_outdir
+
+Apptainer mounts your home directory and the current directory by default, so paths can be given as on the host. Use `--bind /path/on/host` for data elsewhere. With Singularity, replace `apptainer` with `singularity` in the commands above.
+
+>We no longer provide pre-built Singularity image files; build one from the Docker image as shown.
