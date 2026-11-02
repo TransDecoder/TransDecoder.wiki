@@ -8,7 +8,7 @@ TransDecoder is applied to an entire transcriptome for a single organism, typica
 
 This page describes TransDecoder v7. If you are upgrading from v6 or earlier, see [Changes in v7](#changes-in-v7-for-users-of-v6-and-earlier).
 
-> **PyTransDecoder supersedes this Perl TransDecoder.** [PyTransDecoder](https://github.com/TransDecoder/PyTransDecoder) is the Python implementation of the same method, and new users are encouraged to start there. It runs faster (about 2.7 times on our benchmark) and has more features, including homology-assisted start-codon refinement and building your own presets (`build-preset`). Without homology evidence, it gives the same predictions as Perl TransDecoder v7. Perl TransDecoder remains available for existing pipelines.
+> **PyTransDecoder supersedes this Perl TransDecoder.** [PyTransDecoder](https://github.com/TransDecoder/PyTransDecoder) is the Python implementation of the same method, and new users are encouraged to start there. It runs faster (about 2.7 times on our benchmark) and has more features, including homology-assisted start-codon refinement and building your own presets (`build-preset`). Without homology evidence, it gives the same predictions as Perl TransDecoder v7. Install it with `pip install pytransdecoder`. Perl TransDecoder remains available for existing pipelines.
 
 
 ## How TransDecoder identifies coding regions
