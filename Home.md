@@ -24,6 +24,17 @@ This page describes TransDecoder v7. If you are upgrading from v6 or earlier, se
 
 ## Obtaining TransDecoder
 
+**PyTransDecoder (recommended)** installs with pip:
+
+```bash
+pip install pytransdecoder
+pyTransdecoder -t target_transcripts.fasta
+```
+
+See the [PyTransDecoder README](https://github.com/TransDecoder/PyTransDecoder) for its options. The rest of this page documents Perl TransDecoder.
+
+**Perl TransDecoder:**
+
 The latest release of TransDecoder can be found [here](https://github.com/TransDecoder/TransDecoder/releases).
 
 >No compilation required - written in Perl, the favored scripting language of bioinformaticians back in the day.
